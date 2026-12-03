@@ -4,6 +4,7 @@
 
 package bka.awt.graphcanvas;
 
+import bka.awt.graphcanvas.paintables.*;
 import java.awt.*;
 import org.junit.*;
 import static org.junit.Assert.*;

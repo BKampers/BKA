@@ -4,7 +4,7 @@
 ** exploitation and discrimination), humanity, the environment or the
 ** universe.
 */
-package bka.awt.graphcanvas;
+package bka.awt.graphcanvas.paintables;
 
 import java.awt.*;
 import java.util.*;

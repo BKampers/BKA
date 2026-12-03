@@ -4,6 +4,7 @@
 
 package bka.awt.graphcanvas;
 
+import bka.awt.graphcanvas.paintables.*;
 import java.awt.*;
 import java.awt.image.*;
 import java.util.function.*;

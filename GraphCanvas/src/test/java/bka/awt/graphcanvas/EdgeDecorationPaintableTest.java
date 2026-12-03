@@ -4,10 +4,11 @@
 
 package bka.awt.graphcanvas;
 
+import bka.awt.graphcanvas.paintables.*;
 import java.awt.*;
 import java.util.function.*;
-import static org.junit.Assert.assertEquals;
 import org.junit.*;
+import static org.junit.Assert.assertEquals;
 
 
 public class EdgeDecorationPaintableTest {

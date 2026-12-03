@@ -6,6 +6,8 @@
 */
 package bka.awt.graphcanvas;
 
+import bka.awt.graphcanvas.paintables.EdgeDecorationPaintable;
+import bka.awt.graphcanvas.paintables.PolygonPaintable;
 import java.awt.*;
 import java.util.*;
 import java.util.List;

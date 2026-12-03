@@ -4,8 +4,9 @@
 ** exploitation and discrimination), humanity, the environment or the
 ** universe.
 */
-package bka.awt.graphcanvas;
+package bka.awt.graphcanvas.paintables;
 
+import bka.awt.graphcanvas.ResizeDirection;
 import java.awt.*;
 import java.util.function.*;
 
@@ -36,15 +37,15 @@ public abstract class VertexPaintable extends AttributedPaintable {
         size.height = Math.max(MINIMUM_SIZE, height);
     }
 
-    protected final Dimension getSize() {
+    public final Dimension getSize() {
         return new Dimension(size);
     }
 
-    protected final int getWidth() {
+    public final int getWidth() {
         return size.width;
     }
 
-    protected final int getHeight() {
+    public final int getHeight() {
         return size.height;
     }
 

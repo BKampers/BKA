@@ -4,10 +4,11 @@
 
 package bka.awt.graphcanvas;
 
+import bka.awt.graphcanvas.paintables.*;
 import java.awt.*;
 import java.awt.image.*;
-import static org.junit.Assert.assertTrue;
 import org.junit.*;
+import static org.junit.Assert.assertTrue;
 
 
 public class LabelTest {

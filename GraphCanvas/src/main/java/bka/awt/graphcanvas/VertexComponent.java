@@ -6,6 +6,7 @@
 */
 package bka.awt.graphcanvas;
 
+import bka.awt.graphcanvas.paintables.VertexPaintable;
 import java.awt.*;
 import java.util.*;
 import java.util.List;

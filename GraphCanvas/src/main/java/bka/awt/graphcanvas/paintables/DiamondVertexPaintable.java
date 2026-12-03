@@ -4,8 +4,11 @@
 ** exploitation and discrimination), humanity, the environment or the
 ** universe.
 */
-package bka.awt.graphcanvas;
+package bka.awt.graphcanvas.paintables;
 
+import bka.awt.graphcanvas.CanvasUtil;
+import bka.awt.graphcanvas.DistanceToLinePositioner;
+import bka.awt.graphcanvas.ResizeDirection;
 import java.awt.*;
 import java.util.function.*;
 

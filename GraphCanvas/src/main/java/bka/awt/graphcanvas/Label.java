@@ -7,6 +7,7 @@
 package bka.awt.graphcanvas;
 
 import java.awt.*;
+import java.awt.font.*;
 import java.util.*;
 import java.util.function.*;
 
@@ -56,8 +57,22 @@ public class Label {
     public void paint(Graphics2D graphics) {
         FontMetrics metrics = graphics.getFontMetrics();
         bounds = computeBounds(metrics);
-        graphics.setPaint(Color.BLACK);
-        graphics.drawString(text, bounds.x, bounds.y + bounds.height - metrics.getDescent());
+        Shape textShape = textShape(graphics, metrics);
+        Paint paint = graphics.getPaint();
+        Stroke stroke = graphics.getStroke();
+        graphics.setStroke(HALO_STROKE);
+        graphics.setPaint(HALO_COLOR);
+        graphics.draw(textShape);
+        graphics.setPaint(TEXT_COLOR);
+        graphics.fill(textShape);
+        graphics.setPaint(paint);
+        graphics.setStroke(stroke);
+    }
+
+    private Shape textShape(Graphics2D graphics, FontMetrics metrics) {
+        GlyphVector glyphs = graphics.getFont().createGlyphVector(graphics.getFontRenderContext(), text);
+        float baseline = bounds.y + bounds.height - metrics.getDescent();
+        return glyphs.getOutline(bounds.x, baseline);
     }
 
     private Rectangle computeBounds(FontMetrics metrics) {
@@ -73,5 +88,9 @@ public class Label {
     private String text;
 
     private Rectangle bounds;
+
+    private static final Color TEXT_COLOR = Color.BLACK;
+    private static final Color HALO_COLOR = Color.WHITE;
+    private static final Stroke HALO_STROKE = new BasicStroke(3f, BasicStroke.CAP_ROUND, BasicStroke.JOIN_ROUND);
 
 }

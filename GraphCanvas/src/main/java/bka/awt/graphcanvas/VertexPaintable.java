@@ -32,7 +32,8 @@ public abstract class VertexPaintable extends AttributedPaintable {
     }
 
     public final void setSize(int width, int height) {
-        size = new Dimension(Math.max(MINIMUM_SIZE, width), Math.max(MINIMUM_SIZE, height));
+        size.width = Math.max(MINIMUM_SIZE, width);
+        size.height = Math.max(MINIMUM_SIZE, height);
     }
 
     protected final Dimension getSize() {
@@ -67,7 +68,7 @@ public abstract class VertexPaintable extends AttributedPaintable {
         return location.distance(point) - getWidth() / 2d;
     }
 
-    private Dimension size;
+    private final Dimension size = new Dimension(MINIMUM_SIZE, MINIMUM_SIZE);
 
     private static final int MINIMUM_SIZE = 2;
 

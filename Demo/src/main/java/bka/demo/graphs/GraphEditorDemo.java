@@ -4,6 +4,7 @@
 package bka.demo.graphs;
 
 import bka.awt.graphcanvas.*;
+import bka.awt.graphcanvas.paintables.*;
 import bka.demo.swing.*;
 import bka.swing.popup.*;
 import java.awt.*;

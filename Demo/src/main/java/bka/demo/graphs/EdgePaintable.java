@@ -5,6 +5,7 @@
 package bka.demo.graphs;
 
 import bka.awt.graphcanvas.*;
+import bka.awt.graphcanvas.paintables.*;
 import java.awt.*;
 import java.util.*;
 import java.util.function.*;

@@ -65,6 +65,39 @@ public abstract class EdgeDecorationPaintable extends AttributedPaintable {
         return (lineCount - 1) / 2;
     }
 
+    /**
+     * @param extent half the size of a square centered on the origin
+     * @return translation that keeps this decoration inside that square
+     */
+    public Point translationToFit(int extent) {
+        return translationToFit(extent, extent);
+    }
+
+    /**
+     * @param horizontalExtent half the width of an area centered on the origin
+     * @param verticalExtent half the height of that area
+     * @return translation that keeps this decoration inside that area
+     */
+    public Point translationToFit(int horizontalExtent, int verticalExtent) {
+        Point anchor = location(startPoint.get(), endPoint.get());
+        Rectangle bounds = getPolygon().getBounds();
+        return new Point(
+            axisTranslation(anchor.x + bounds.x, anchor.x + bounds.x + bounds.width, horizontalExtent),
+            axisTranslation(anchor.y + bounds.y, anchor.y + bounds.y + bounds.height, verticalExtent));
+    }
+
+    private static int axisTranslation(int minimum, int maximum, int extent) {
+        int towardMaximum = -extent - minimum;
+        int towardMinimum = extent - maximum;
+        if (towardMaximum <= 0 && 0 <= towardMinimum) {
+            return 0;
+        }
+        if (0 < towardMaximum) {
+            return towardMaximum;
+        }
+        return towardMinimum;
+    }
+
     protected Point coordinateOnLine(Point start, Point end, float position) {
         return new Point(
             Math.round(start.x + (end.x - start.x) * position),

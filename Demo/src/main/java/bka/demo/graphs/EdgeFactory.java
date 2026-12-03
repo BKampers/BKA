@@ -29,9 +29,7 @@ public class EdgeFactory implements Factory {
         }
 
         public EdgeDecorationPaintable createEdgeDecorationPaintable() {
-            EdgeDecorationPaintable paintable = constructor.apply(ICON_LEFT, ICON_RIGHT);
-            paintable.setCentered(true);
-            return paintable;
+            return constructor.apply(ICON_LEFT, ICON_RIGHT);
         }
 
         private final BiFunction<Supplier<Point>, Supplier<Point>, EdgeDecorationPaintable> constructor;
@@ -119,8 +117,9 @@ public class EdgeFactory implements Factory {
     private final Decoration decoration;
     private final EdgePaintable defaultInstance;
 
-    private static final Point ICON_MID_LEFT = new Point(-8, 0);
-    private static final Point ICON_MID_RIGHT = new Point(8, 0);
+    private static final int ICON_LINE_HALF_LENGTH = 15;
+    private static final Point ICON_MID_LEFT = new Point(-ICON_LINE_HALF_LENGTH, 0);
+    private static final Point ICON_MID_RIGHT = new Point(ICON_LINE_HALF_LENGTH, 0);
     private static final Supplier<Point> ICON_LEFT = () -> ICON_MID_LEFT;
     private static final Supplier<Point> ICON_RIGHT = () -> ICON_MID_RIGHT;
 

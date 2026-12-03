@@ -412,14 +412,34 @@ public class GraphEditorDemo extends JFrame {
     }
 
     private static Icon createIcon(Paintable paintable) {
-        return createIcon(paintable::paint);
+        if (paintable instanceof EdgePaintable edge) {
+            int halfWidth = edgeIconHalfWidth(edge);
+            return createIcon(halfWidth * 2, ICON_SIZE, graphics -> {
+                keepDecorationInsideIcon(edge, halfWidth, graphics);
+                edge.paint(graphics);
+            });
+        }
+        return createIcon(ICON_SIZE, ICON_SIZE, paintable::paint);
     }
 
-    private static Icon createIcon(Consumer<Graphics2D> canvas) {
-        BufferedImage image = new BufferedImage(16, 16, BufferedImage.TYPE_INT_ARGB);
+    private static int edgeIconHalfWidth(EdgePaintable edge) {
+        Point start = edge.getDecorationPaintable().getStartPoint().get();
+        Point end = edge.getDecorationPaintable().getEndPoint().get();
+        return Math.max(Math.abs(start.x), Math.abs(end.x));
+    }
+
+    private static void keepDecorationInsideIcon(EdgePaintable edge, int halfWidth, Graphics2D graphics) {
+        if (edge.isDirected()) {
+            Point translation = edge.getDecorationPaintable().translationToFit(halfWidth - ICON_EDGE_MARGIN, ICON_SIZE / 2 - ICON_EDGE_MARGIN);
+            graphics.translate(translation.x, translation.y);
+        }
+    }
+
+    private static Icon createIcon(int width, int height, Consumer<Graphics2D> canvas) {
+        BufferedImage image = new BufferedImage(width, height, BufferedImage.TYPE_INT_ARGB);
         Graphics2D graphics = image.createGraphics();
         graphics.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
-        graphics.translate(image.getWidth() / 2, image.getHeight() / 2);
+        graphics.translate(width / 2, height / 2);
         canvas.accept(graphics);
         ImageIcon icon = new ImageIcon(image);
         graphics.dispose();
@@ -634,6 +654,9 @@ public class GraphEditorDemo extends JFrame {
     private final Map<JToggleButton, EdgeFactory> edgeButtons = new HashMap<>();
 
     private static final ResourceBundle BUNDLE = ResourceBundle.getBundle("GraphEditor");
+
+    private static final int ICON_SIZE = 16;
+    private static final int ICON_EDGE_MARGIN = 1;
 
     private static final Color TRANSPARENT = new Color(0, true);
     private static final BasicStroke SOLID_STROKE = new BasicStroke();

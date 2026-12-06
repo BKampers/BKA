@@ -143,13 +143,19 @@ public class ClockPanel extends javax.swing.JPanel {
 
         public void addValue(double increment) {
             double value = needleRenderer.getValue() + increment;
-            if (value < needleRenderer.getScale().getMinValue()) {
-                value = needleRenderer.getScale().getMaxValue() + (value - needleRenderer.getScale().getMinValue());
+            setValue((continuousScale) ? wrapped(value) : value);
+        }
+
+        private double wrapped(double value) {
+            double min = needleRenderer.getScale().getMinValue();
+            double max = needleRenderer.getScale().getMaxValue();
+            if (value < min) {
+                return max + (value - min);
             }
-            else if (value > needleRenderer.getScale().getMaxValue()) {
-                value = needleRenderer.getScale().getMinValue() + (value - needleRenderer.getScale().getMaxValue());
+            if (value > max) {
+                return min + (value - max);
             }
-            setValue(value);
+            return value;
         }
 
         public void applyPaint() {

@@ -10,7 +10,7 @@ import java.text.*;
 import java.util.*;
 import java.util.function.*;
 
-public class ClockPanel extends javax.swing.JPanel {
+public final class ClockPanel extends javax.swing.JPanel {
 
     public ClockPanel(Scale scale, int markerInterval) {
         this(scale, markerInterval, new FormattedValueRenderer(NO_DATA_COLOR, FONT));

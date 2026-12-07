@@ -14,7 +14,7 @@ import java.util.logging.*;
 import javax.swing.*;
 
 
-public class WeatherStationPanel extends JPanel {
+public final class WeatherStationPanel extends JPanel {
 
     public WeatherStationPanel() {
         super();
@@ -209,9 +209,9 @@ public class WeatherStationPanel extends JPanel {
         createViewmeter());
 
     private static final Symbol[] BAROMETER_SYMBOLS = {
-        new Symbol(950d, "Resources/raincloud.png", "Rain"),
-        new Symbol(990d, "Resources/sun cloud.png", "Change"),
-        new Symbol(1030d, "Resources/sun.png", "Fair")
+        new Symbol(960d, "Resources/raincloud.png", "Rain"),
+        new Symbol(1000d, "Resources/sun cloud.png", "Change"),
+        new Symbol(1040d, "Resources/sun.png", "Fair")
     };
     private static final int BAROMETER_SYMBOL_SIZE = 15;
 
@@ -226,8 +226,8 @@ public class WeatherStationPanel extends JPanel {
     private static final double MIN_ANGLE = -0.4125;
     private static final double MAX_ANGLE = 0.4125;
 
-    private static final double MIN_PRESSURE = 940;
-    private static final double MAX_PRESSURE = 1040;
+    private static final double MIN_PRESSURE = 950;
+    private static final double MAX_PRESSURE = 1050;
     private static final int MIN_TEMPERATURE = -50;
     private static final int MAX_TEMPERATURE = 50;
     private static final double MAX_WIND_SPEED = 40.0;

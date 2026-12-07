@@ -24,9 +24,8 @@ public final class GraphEditorDemo extends JFrame {
         populateVertexSelectorPanel(List.of(
             new VertexFactory(RoundVertexPaintable::new, defaultStrokes, paints(Color.BLACK, Color.BLACK)),
             new VertexFactory(SquareVertexPaintable::new, defaultStrokes, paints(Color.BLACK, Color.WHITE)),
-            new VertexFactory(StadiumVertexPaintable::new, STADIUM_VERTEX_SIZE, defaultStrokes, paints(Color.BLACK, Color.WHITE)),
-            new VertexFactory(DiamondVertexPaintable::new, defaultStrokes, paints(Color.BLACK, Color.WHITE))
-        ));
+            new VertexFactory(StadiumVertexPaintable::new, STADIUM_VERTEX_SIZE, defaultStrokes, paints(Color.BLACK, PALE_YELLOW)),
+            new VertexFactory(DiamondVertexPaintable::new, defaultStrokes, paints(Color.BLACK, PALE_YELLOW))));
         populateEdgeSelectorPanel(Arrays.stream(EdgeFactory.Decoration.values()).map(EdgeFactory::new).collect(Collectors.toList()));
         getDecorator().updateIcon();
     }
@@ -170,7 +169,8 @@ public final class GraphEditorDemo extends JFrame {
             JToggleButton button = new JToggleButton();
             vertexButtons.put(button, factory);
             button.setIcon(createIcon(factory.getDefaultInstance()));
-            button.addMouseListener(new SelectorMouseAdapter(factory, vertexButtons.keySet()));
+            button.addItemListener(event -> keepSingleSelection(event, button, vertexButtons.keySet()));
+            button.addMouseListener(new SelectorMouseAdapter(factory));
             vertexSelectorPanel.add(button);
         });
     }
@@ -180,7 +180,8 @@ public final class GraphEditorDemo extends JFrame {
             JToggleButton button = new JToggleButton();
             edgeButtons.put(button, factory);
             button.setIcon(createIcon(factory.getDefaultInstance()));
-            button.addMouseListener(new SelectorMouseAdapter(factory, edgeButtons.keySet()));
+            button.addItemListener(event -> keepSingleSelection(event, button, edgeButtons.keySet()));
+            button.addMouseListener(new SelectorMouseAdapter(factory));
             edgeSelectorPanel.add(button);
         });
     }
@@ -412,6 +413,14 @@ public final class GraphEditorDemo extends JFrame {
         return edge;
     }
 
+    static void keepSingleSelection(ItemEvent event, JToggleButton selected, Collection<JToggleButton> buttons) {
+        if (event.getStateChange() == ItemEvent.SELECTED) {
+            buttons.stream()
+                .filter(button -> !button.equals(selected))
+                .forEach(button -> button.setSelected(false));
+        }
+    }
+
     private static Icon createIcon(Paintable paintable) {
         if (paintable instanceof EdgePaintable edge) {
             int halfWidth = edgeIconHalfWidth(edge);
@@ -470,26 +479,14 @@ public final class GraphEditorDemo extends JFrame {
 
     private class SelectorMouseAdapter extends MouseAdapter {
         
-         public SelectorMouseAdapter(Factory factory, Set<JToggleButton> buttons) {
+        public SelectorMouseAdapter(Factory factory) {
             this.factory = factory;
-            this.buttons = buttons;
         }
         
         @Override
         public void mouseClicked(MouseEvent event) {
-            switch (event.getButton()) {
-                case MouseEvent.BUTTON1 ->
-                    ensureSingleSelection(buttons, (JToggleButton) event.getSource());
-                case MouseEvent.BUTTON3 ->
-                    showContextMenu(event, factory.getDefaultInstance());
-            }
-        }
-        
-        private void ensureSingleSelection(Collection<JToggleButton> buttons, JToggleButton clickedButton) {
-            if (clickedButton.isSelected()) {
-                buttons.stream()
-                    .filter(button -> !button.equals(clickedButton))
-                    .forEach(button -> button.setSelected(false));
+            if (event.getButton() == MouseEvent.BUTTON3) {
+                showContextMenu(event, factory.getDefaultInstance());
             }
         }
         
@@ -518,7 +515,6 @@ public final class GraphEditorDemo extends JFrame {
         }
 
         private final Factory factory;
-        private final Set<JToggleButton> buttons;
 
     }
 
@@ -653,6 +649,8 @@ public final class GraphEditorDemo extends JFrame {
     private final Map<JToggleButton, EdgeFactory> edgeButtons = new HashMap<>();
 
     private static final ResourceBundle BUNDLE = ResourceBundle.getBundle("GraphEditor");
+
+    private static final Color PALE_YELLOW = new Color(0xF7F6CB);
 
     private static final int ICON_SIZE = 16;
     private static final int ICON_EDGE_MARGIN = 1;

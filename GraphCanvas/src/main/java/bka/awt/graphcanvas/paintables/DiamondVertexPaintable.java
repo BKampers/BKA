@@ -96,7 +96,7 @@ public final class DiamondVertexPaintable extends VertexPaintable {
     }
 
     @Override
-    public Supplier<Point> distancePositioner(Point location, Point point) {
+    public Supplier<Point> borderDistancePositioner(Point location, Point point) {
         return DistanceToLinePositioner.create(point, nearestEdgeIndex(location, point), index -> corner(location, index));
     }
 

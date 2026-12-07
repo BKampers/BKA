@@ -17,15 +17,24 @@ public abstract class VertexPaintable extends AttributedPaintable {
     public final static Object BORDER_STROKE_KEY = "BorderStroke";
     public final static Object FILL_PAINT_KEY = "FillPaint";
 
-    public abstract void resize(Point location, Point traget, ResizeDirection direction);
-
-    public abstract Supplier<Point> distancePositioner(Point location, Point point);
-
-    public abstract Point getConnectorPoint(Point location, Point point);
-
     public VertexPaintable(Dimension size) {
         super();
         setSize(size);
+    }
+
+    public abstract void resize(Point location, Point traget, ResizeDirection direction);
+
+    protected abstract Supplier<Point> borderDistancePositioner(Point location, Point point);
+
+    public abstract Point getConnectorPoint(Point location, Point point);
+
+    public final Supplier<Point> distancePositioner(Point location, Point point) {
+        if (location.distance(point) < Math.abs(distance(location, point))) {
+            int offsetX = point.x - location.x;
+            int offsetY = point.y - location.y;
+            return () -> new Point(location.x + offsetX, location.y + offsetY);
+        }
+        return borderDistancePositioner(location, point);
     }
 
     public final void setSize(Dimension size) {

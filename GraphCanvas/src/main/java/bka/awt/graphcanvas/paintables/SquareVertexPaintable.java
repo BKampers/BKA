@@ -130,7 +130,7 @@ public final class SquareVertexPaintable extends VertexPaintable {
     }
 
     @Override
-    public Supplier<Point> distancePositioner(Point location, Point point) {
+    public Supplier<Point> borderDistancePositioner(Point location, Point point) {
         return DistanceToLinePositioner.create(point, nearestLineIndex(location, point), index -> getPoint(getContour(location), index));
     }
 

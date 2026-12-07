@@ -120,7 +120,7 @@ public final class StadiumVertexPaintable extends VertexPaintable {
     }
 
     @Override
-    public Supplier<Point> distancePositioner(Point location, Point point) {
+    public Supplier<Point> borderDistancePositioner(Point location, Point point) {
         double x = point.x - location.x;
         double y = point.y - location.y;
         double straightHalf = straightHalf();

@@ -114,6 +114,18 @@ public final class StadiumVertexPaintableTest {
     }
 
     @Test
+    public void testLabelNearCenterKeepsItsDistanceToTheCenter() {
+        StadiumVertexPaintable shape = new StadiumVertexPaintable(new Dimension(100, 40));
+        Point location = new Point(0, 0);
+        Supplier<Point> positioner = shape.distancePositioner(location, new Point(8, -4));
+        assertEquals(new Point(8, -4), positioner.get());
+        shape.setSize(160, 80);
+        assertEquals(new Point(8, -4), positioner.get());
+        location.translate(3, 5);
+        assertEquals(new Point(11, 1), positioner.get());
+    }
+
+    @Test
     public void testCapPositionerKeepsItsOffset() {
         StadiumVertexPaintable shape = new StadiumVertexPaintable(new Dimension(80, 40));
         Point location = new Point(0, 0);

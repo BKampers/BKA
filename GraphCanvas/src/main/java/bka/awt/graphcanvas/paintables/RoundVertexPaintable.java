@@ -64,7 +64,7 @@ public final class RoundVertexPaintable extends VertexPaintable {
     }
 
     @Override
-    public Supplier<Point> distancePositioner(Point location, Point point) {
+    public Supplier<Point> borderDistancePositioner(Point location, Point point) {
         double dy = point.y - location.y;
         double angle = Math.atan((point.x - location.x) / dy);
         float sin = (float) ((dy < 0) ? -Math.sin(angle) : Math.sin(angle));

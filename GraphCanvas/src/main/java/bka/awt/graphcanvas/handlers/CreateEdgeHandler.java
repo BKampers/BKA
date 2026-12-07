@@ -128,7 +128,7 @@ public final class CreateEdgeHandler extends CanvasEventHandler {
         }
 
         @Override
-        public Supplier<Point> distancePositioner(Point location, Point point) {
+        public Supplier<Point> borderDistancePositioner(Point location, Point point) {
             throw new IllegalStateException();
         }
     };

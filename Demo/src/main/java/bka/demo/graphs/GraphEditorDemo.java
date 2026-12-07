@@ -16,7 +16,7 @@ import java.util.function.*;
 import java.util.stream.*;
 import javax.swing.*;
 
-public class GraphEditorDemo extends JFrame {
+public final class GraphEditorDemo extends JFrame {
 
     public GraphEditorDemo() {
         initComponents();
@@ -564,11 +564,9 @@ public class GraphEditorDemo extends JFrame {
         }
 
         private void addStrokeMenus(GraphComponent component, JPopupMenu menu) {
-            component.getCustomizablePaintables().forEach(paintable -> {
-                if (!(paintable instanceof EdgeDecorationPaintable)) {
-                    addStrokesMenus(createFactory(component), menu, (key, newStroke) -> getCanvas().changeStroke(paintable, key, newStroke));
-                }
-            });
+            component.getCustomizablePaintables().stream()
+                .filter(paintable -> !(paintable instanceof EdgeDecorationPaintable))
+                .forEach(paintable -> addStrokesMenus(createFactory(component), menu, (key, newStroke) -> getCanvas().changeStroke(paintable, key, newStroke)));
         }
 
         @Override

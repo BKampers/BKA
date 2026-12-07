@@ -69,8 +69,8 @@ public final class DefaultEventHandler extends CanvasEventHandler {
 
     private Predicate<Label> boundsContain(Point point) {
         return label -> {
-            Rectangle bounds = label.getBounds();
-            return bounds != null && bounds.contains(point);
+            Optional<Rectangle> bounds = label.getBounds();
+            return bounds.isPresent() && bounds.get().contains(point);
         };
     }
 
@@ -429,8 +429,8 @@ public final class DefaultEventHandler extends CanvasEventHandler {
             PaintUtil.paintNewConnectorPoint(graphics, connectorPoint);
         }
         if (hoveredLabel != null) {
+            Rectangle hoveredLabelBounds = hoveredLabel.getBounds().orElseThrow();
             graphics.setColor(Color.GRAY);
-            Rectangle hoveredLabelBounds = hoveredLabel.getBounds();
             graphics.drawRect(hoveredLabelBounds.x, hoveredLabelBounds.y, hoveredLabelBounds.width, hoveredLabelBounds.height);
         }
         if (highlightedElement != null) {

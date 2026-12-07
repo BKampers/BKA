@@ -24,7 +24,7 @@ public abstract class EdgeDecorationPaintable extends AttributedPaintable {
         this.endPoint = Objects.requireNonNull(endPoint);
     }
 
-    protected void paint(Graphics2D graphics, Runnable painter) {
+    protected final void paint(Graphics2D graphics, Runnable painter) {
         Point lineStart = getStartPoint().get();
         Point lineEnd = getEndPoint().get();
         double angle = rotation(lineStart, lineEnd);
@@ -41,7 +41,7 @@ public abstract class EdgeDecorationPaintable extends AttributedPaintable {
      * @param end point
      * @return angle to rotate a decoration, so that it tilts to the slope of the line from start point to end point.
      */
-    protected double rotation(Point start, Point end) {
+    protected final double rotation(Point start, Point end) {
         double angle = Math.atan(CanvasUtil.slope(start, end));
         if (end.x < start.x) {
             return angle + Math.PI;
@@ -70,7 +70,7 @@ public abstract class EdgeDecorationPaintable extends AttributedPaintable {
      * @param extent half the size of a square centered on the origin
      * @return translation that keeps this decoration inside that square
      */
-    public Point translationToFit(int extent) {
+    public final Point translationToFit(int extent) {
         return translationToFit(extent, extent);
     }
 
@@ -79,7 +79,7 @@ public abstract class EdgeDecorationPaintable extends AttributedPaintable {
      * @param verticalExtent half the height of that area
      * @return translation that keeps this decoration inside that area
      */
-    public Point translationToFit(int horizontalExtent, int verticalExtent) {
+    public final Point translationToFit(int horizontalExtent, int verticalExtent) {
         Point anchor = location(startPoint.get(), endPoint.get());
         Rectangle bounds = getPolygon().getBounds();
         return new Point(
@@ -99,36 +99,36 @@ public abstract class EdgeDecorationPaintable extends AttributedPaintable {
         return towardMinimum;
     }
 
-    protected Point coordinateOnLine(Point start, Point end, float position) {
+    protected static Point coordinateOnLine(Point start, Point end, float position) {
         return new Point(
             Math.round(start.x + (end.x - start.x) * position),
             Math.round(start.y + (end.y - start.y) * position));
     }
 
-    protected void drawBorder(Graphics2D graphics, Paint paint, Stroke stroke) {
+    protected final void drawBorder(Graphics2D graphics, Paint paint, Stroke stroke) {
         graphics.setPaint(paint);
         graphics.setStroke(stroke);
         graphics.drawPolygon(getPolygon());
     }
 
-    protected void fill(Graphics2D graphics, Paint paint) {
+    protected final void fill(Graphics2D graphics, Paint paint) {
         graphics.setPaint(paint);
         graphics.fillPolygon(getPolygon());
     }
     
-    public Supplier<Point> getStartPoint() {
+    public final Supplier<Point> getStartPoint() {
         return startPoint;
     }
 
-    public Supplier<Point> getEndPoint() {
+    public final Supplier<Point> getEndPoint() {
         return endPoint;
     }
 
-    public void setCentered(boolean centered) {
+    public final void setCentered(boolean centered) {
         this.centered = centered;
     }
 
-    protected boolean isCentered() {
+    protected final boolean isCentered() {
         return centered;
     }
 

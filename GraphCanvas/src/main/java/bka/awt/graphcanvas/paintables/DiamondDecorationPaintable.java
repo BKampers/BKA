@@ -9,7 +9,7 @@ package bka.awt.graphcanvas.paintables;
 import java.awt.*;
 import java.util.function.*;
 
-public class DiamondDecorationPaintable extends EdgeDecorationPaintable {
+public final class DiamondDecorationPaintable extends EdgeDecorationPaintable {
     
     public static final Object DIAMOND_FILL_PAINT_KEY = "DiamondFillPaint";
     public static final Object DIAMOND_BORDER_PAINT_KEY = "DiamondBorderPaint";

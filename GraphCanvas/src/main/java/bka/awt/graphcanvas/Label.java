@@ -12,7 +12,7 @@ import java.util.*;
 import java.util.function.*;
 
 
-public class Label {
+public final class Label {
 
     public Label(GraphComponent element, Supplier<Point> positioner, String text) {
         this.element = Objects.requireNonNull(element);
@@ -47,11 +47,10 @@ public class Label {
         return positioner;
     }
 
-    public Rectangle getBounds() {
-        if (bounds == null) {
-            return null;
-        }
-        return new Rectangle(bounds);
+    public Optional<Rectangle> getBounds() {
+        return (bounds == null)
+            ? Optional.empty()
+            : Optional.of(new Rectangle(bounds));
     }
 
     public void paint(Graphics2D graphics) {

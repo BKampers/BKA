@@ -14,32 +14,32 @@ import java.util.*;
 public abstract class AttributedPaintable implements Paintable {
 
     @Override
-    public void setPaint(Object key, Paint paint) {
+    public final void setPaint(Object key, Paint paint) {
         paints.put(key, paint);
     }
 
     @Override
-    public Paint getPaint(Object key) {
+    public final Paint getPaint(Object key) {
         return paints.get(key);
     }
 
     @Override
-    public void setStroke(Object key, Stroke stroke) {
+    public final void setStroke(Object key, Stroke stroke) {
         strokes.put(key, stroke);
     }
 
     @Override
-    public Stroke getStroke(Object key) {
+    public final Stroke getStroke(Object key) {
         return strokes.get(key);
     }
 
     @Override
-    public Collection<Object> getPaintKeys() {
+    public final Collection<Object> getPaintKeys() {
         return paints.keySet();
     }
 
     @Override
-    public Collection<Object> getStrokeKeys() {
+    public final Collection<Object> getStrokeKeys() {
         return strokes.keySet();
     }
 

@@ -27,23 +27,23 @@ public abstract sealed class GraphComponent implements Renderer permits EdgeComp
         return Collections.emptyList();
     }
 
-    public void addLabel(Label label) {
+    public final void addLabel(Label label) {
         if (!labels.add(label)) {
             throw new IllegalArgumentException("Element already owns label " + label.getText());
         }
     }
 
-    public void removeLabel(Label label) {
+    public final void removeLabel(Label label) {
         if (!labels.remove(label)) {
             throw new IllegalArgumentException("Element does not own label " + label.getText());
         }
     }
 
-    public Collection<Label> getLabels() {
+    public final Collection<Label> getLabels() {
         return Collections.unmodifiableCollection(labels);
     }
 
-    public void paintLabels(Graphics2D graphics) {
+    public final void paintLabels(Graphics2D graphics) {
         labels.forEach(label -> label.paint(graphics));
     }
 

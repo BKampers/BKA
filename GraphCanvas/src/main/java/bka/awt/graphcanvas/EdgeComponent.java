@@ -82,11 +82,6 @@ public final class EdgeComponent extends GraphComponent {
         points.forEach(point -> point.move(point.x + vector.x, point.y + vector.y));
     }
 
-    @Override
-    public void addLabel(Label label) {
-        super.addLabel(label);
-    }
-
     public void revert() {
         Map<Label, Point> labelPoints = getLabels().stream().collect(Collectors.toMap(Function.identity(), label -> label.getPositioner().get()));
         VertexComponent newEnd = start;
@@ -248,10 +243,9 @@ public final class EdgeComponent extends GraphComponent {
 
     @Override
     public Collection<Paintable> getCustomizablePaintables() {
-        if (directed) {
-            return List.of(polygonPaintable, decorationPaintable);
-        }
-        return List.of(polygonPaintable);
+        return (directed)
+            ? List.of(polygonPaintable, decorationPaintable)
+            : List.of(polygonPaintable);
     }
 
     @Override

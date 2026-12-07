@@ -9,7 +9,7 @@ package bka.awt.graphcanvas.paintables;
 import java.awt.*;
 import java.util.function.*;
 
-public class ArrowheadDecorationPaintable extends EdgeDecorationPaintable {
+public final class ArrowheadDecorationPaintable extends EdgeDecorationPaintable {
     
     public static final Object ARROWHEAD_PAINT_KEY = "ArrowheadPaint";
     public static final Object ARROWHEAD_STROKE_KEY = "ArrowheadStroke";

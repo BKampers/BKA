@@ -25,6 +25,8 @@ public final class DefaultEventHandler extends CanvasEventHandler {
 
     @Override
     public CanvasUpdate mouseMoved(MouseEvent event) {
+        hoveredResizeVertex = null;
+        hoveredResizeDirection = null;
         Point cursor = event.getPoint();
         Label label = labelAt(cursor);
         if (label != null) {
@@ -96,12 +98,15 @@ public final class DefaultEventHandler extends CanvasEventHandler {
             return new CanvasUpdate(Cursor.HAND_CURSOR, needRepaint | setConnectorPoint(null));
         }
         if (CanvasUtil.isOnBorder(distance)) {
-            return new CanvasUpdate(vertex.resizeDirection(cursor).getCursorType(), needRepaint | setConnectorPoint(null));
+            ResizeDirection direction = vertex.resizeDirection(cursor);
+            hoveredResizeVertex = vertex;
+            hoveredResizeDirection = direction;
+            return new CanvasUpdate(direction.getCursorType(), needRepaint | setConnectorPoint(null));
         }
         if (CanvasUtil.isNear(distance) && getCanvas().getVertices().size() > 1 && getCanvas().getContext().createEdgeAllowed()) {
             return new CanvasUpdate(Cursor.DEFAULT_CURSOR, needRepaint | setConnectorPoint(cursor));
         }
-        return (needRepaint) ? CanvasUpdate.REPAINT : CanvasUpdate.NO_OPERATION;
+        return new CanvasUpdate(Cursor.DEFAULT_CURSOR, needRepaint);
     }
 
     private CanvasUpdate handleEdgeHovered(EdgeComponent nearestEdge, Point cursor) {
@@ -140,19 +145,27 @@ public final class DefaultEventHandler extends CanvasEventHandler {
     private void handleVertexPressed(Point cursor, VertexComponent vertex) {
         if (connectorPoint != null) {
             getCanvas().setEventHandler(new CreateEdgeHandler(getCanvas(), vertex, cursor));
+            return;
         }
-        else {
-            long distance = vertex.squareDistance(cursor);
-            if (CanvasUtil.isOnBorder(distance)) {
-                getCanvas().setEventHandler(new VertexResizeHandler(getCanvas(), vertex, vertex.resizeDirection(cursor)));
-            }
-            else {
-                if (!getCanvas().getSelection().contains(vertex)) {
-                    getCanvas().selectSingle(vertex);
-                }
-                getCanvas().setEventHandler(new SelectionMoveHandler(getCanvas(), cursor));
-            }
+        ResizeDirection direction = resizeDirection(cursor, vertex);
+        if (direction != null) {
+            getCanvas().setEventHandler(new VertexResizeHandler(getCanvas(), vertex, direction));
+            return;
         }
+        if (!getCanvas().getSelection().contains(vertex)) {
+            getCanvas().selectSingle(vertex);
+        }
+        getCanvas().setEventHandler(new SelectionMoveHandler(getCanvas(), cursor));
+    }
+
+    private ResizeDirection resizeDirection(Point cursor, VertexComponent vertex) {
+        if (vertex.equals(hoveredResizeVertex)) {
+            return hoveredResizeDirection;
+        }
+        if (CanvasUtil.isOnBorder(vertex.squareDistance(cursor))) {
+            return vertex.resizeDirection(cursor);
+        }
+        return null;
     }
 
     private void handleEdgePressed(Point cursor, EdgeComponent nearestEdge) {
@@ -439,6 +452,8 @@ public final class DefaultEventHandler extends CanvasEventHandler {
     }
 
     private MouseButton pressedButton = MouseButton.UNSUPPORTED;
+    private VertexComponent hoveredResizeVertex; // null if no vertex border is being hovered
+    private ResizeDirection hoveredResizeDirection; // null if no vertex border is being hovered
     private boolean editButtonDown;
     private Point connectorPoint; // null if no connector point is being hovered
     private Point edgePoint; // null if no edge point is being hovered

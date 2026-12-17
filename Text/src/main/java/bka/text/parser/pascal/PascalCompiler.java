@@ -644,14 +644,6 @@ public final class PascalCompiler {
         return node.getChild("Identifier").content().toLowerCase();
     }
 
-    public void dumpMethods() {
-        methods.forEach((operation, statement) -> {
-            System.out.println(operation.getName());
-            System.out.println(statement);
-            System.out.println("-".repeat(40));
-        });
-    }
-
     private final Collection<uml.structure.Object> globals = new ArrayList<>();
     private final Map<Operation, Collection<uml.structure.Object>> methodLocals = new HashMap<>();
     private final Collection<Type> declaredTypes = new ArrayList<>();

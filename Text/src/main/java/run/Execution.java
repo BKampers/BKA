@@ -35,10 +35,6 @@ public final class Execution {
         programObject = MutableObject.constructAnonymous(engine.getProgramClass(), attributeValues);
         ObjectScope programScope = new ObjectScope(programObject);
         execute(engine.getMethods().get(mainOperation), programScope);
-        programObject.getAttributeValues().forEach((attribute, valueSpecification) -> {
-            Evaluable expression = asEvaluable(valueSpecification);
-            System.out.println(attribute.getName().get() + " = (" + typeName(expression) + ") " + displayValue(expression, programScope));
-        });
     }
 
     private static boolean hasMainStereotype(Operation operation) {
@@ -142,21 +138,6 @@ public final class Execution {
 
     private static boolean isProcedure(Operation operation) {
         return operation.getType().isEmpty();
-    }
-
-    private static String typeName(Expression expression) {
-        if (expression.getType().isEmpty()) {
-            return "@Void";
-        }
-        return expression.getType().get().getName().orElse("@Anonimous");
-    }
-
-    private String displayValue(Evaluable expression, ObjectScope scope) {
-        java.lang.Object value = evaluate(expression, scope);
-        if (value instanceof java.lang.Object[] array) {
-            return Arrays.stream(array).map(java.lang.Object::toString).collect(Collectors.joining(",", "[", "]"));
-        }
-        return value.toString();
     }
 
     private Map<String, java.lang.Object> toMap(java.lang.Object value) {

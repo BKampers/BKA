@@ -6,11 +6,8 @@
 */
 package bka.awt.graphcanvas.paintables;
 
-import bka.awt.graphcanvas.CanvasUtil;
-import bka.awt.graphcanvas.DistanceToLinePositioner;
-import bka.awt.graphcanvas.ResizeDirection;
+import bka.awt.graphcanvas.*;
 import java.awt.*;
-import java.util.function.*;
 
 
 public final class DiamondVertexPaintable extends VertexPaintable {
@@ -96,7 +93,7 @@ public final class DiamondVertexPaintable extends VertexPaintable {
     }
 
     @Override
-    public Supplier<Point> borderDistancePositioner(Point location, Point point) {
+    public DistancePositioner borderDistancePositioner(Point location, Point point) {
         return DistanceToLinePositioner.create(point, nearestEdgeIndex(location, point), index -> corner(location, index));
     }
 

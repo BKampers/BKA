@@ -83,7 +83,9 @@ public final class EdgeComponent extends GraphComponent {
     }
 
     public void revert() {
-        Map<Label, Point> labelPoints = getLabels().stream().collect(Collectors.toMap(Function.identity(), label -> label.getPositioner().get()));
+        Map<Label, Point> labelPoints = getLabels().stream().collect(Collectors.toMap(
+            Function.identity(),
+            label -> label.getPositioner().computePosition()));
         VertexComponent newEnd = start;
         start = end;
         end = newEnd;
@@ -92,7 +94,7 @@ public final class EdgeComponent extends GraphComponent {
     }
 
     @Override
-    public Supplier<Point> distancePositioner(Point point) {
+    public DistancePositioner distancePositioner(Point point) {
         return DistanceToLinePositioner.create(point, nearestLineIndex(point), this::getPoint);
     }
 

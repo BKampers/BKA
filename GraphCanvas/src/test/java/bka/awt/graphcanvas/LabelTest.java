@@ -27,7 +27,7 @@ public class LabelTest {
         graphics.setPaint(background);
         graphics.fillRect(0, 0, image.getWidth(), image.getHeight());
         VertexComponent vertex = new VertexComponent(new RoundVertexPaintable(new Dimension(20, 20)), new Point(80, 40));
-        new Label(vertex, () -> new Point(80, 40), "Label").paint(graphics);
+        new Label(vertex, vertex.distancePositioner(new Point(80, 40)), "Label").paint(graphics);
         graphics.dispose();
         return image;
     }

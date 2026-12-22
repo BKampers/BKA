@@ -9,18 +9,17 @@ package bka.awt.graphcanvas;
 import java.awt.*;
 import java.awt.font.*;
 import java.util.*;
-import java.util.function.*;
 
 
 public final class Label {
 
-    public Label(GraphComponent element, Supplier<Point> positioner, String text) {
+    public Label(GraphComponent element, DistancePositioner positioner, String text) {
         this.element = Objects.requireNonNull(element);
         setPositioner(positioner);
         setText(text);
     }
 
-    public void moveTo(GraphComponent element, Supplier<Point> positioner) {
+    public void moveTo(GraphComponent element, DistancePositioner positioner) {
         this.element.removeLabel(this);
         this.element = Objects.requireNonNull(element);
         this.element.addLabel(this);
@@ -39,11 +38,11 @@ public final class Label {
         return text;
     }
 
-    public final void setPositioner(Supplier<Point> positioner) {
+    public final void setPositioner(DistancePositioner positioner) {
         this.positioner = Objects.requireNonNull(positioner);
     }
 
-    public Supplier<Point> getPositioner() {
+    public DistancePositioner getPositioner() {
         return positioner;
     }
 
@@ -75,7 +74,7 @@ public final class Label {
     }
 
     private Rectangle computeBounds(FontMetrics metrics) {
-        Point position = positioner.get();
+        Point position = positioner.computePosition();
         int width = metrics.stringWidth(text);
         int height = metrics.getHeight();
         return new Rectangle(position.x - width / 2, position.y - height / 2, width, height);
@@ -83,7 +82,7 @@ public final class Label {
 
     private GraphComponent element;
 
-    private Supplier<Point> positioner;
+    private DistancePositioner positioner;
     private String text;
 
     private Rectangle bounds;

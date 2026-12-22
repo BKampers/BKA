@@ -6,9 +6,8 @@
 */
 package bka.awt.graphcanvas.paintables;
 
-import bka.awt.graphcanvas.ResizeDirection;
+import bka.awt.graphcanvas.*;
 import java.awt.*;
-import java.util.function.*;
 
 
 public final class RoundVertexPaintable extends VertexPaintable {
@@ -64,16 +63,21 @@ public final class RoundVertexPaintable extends VertexPaintable {
     }
 
     @Override
-    public Supplier<Point> borderDistancePositioner(Point location, Point point) {
+    public DistancePositioner borderDistancePositioner(Point location, Point point) {
         double dy = point.y - location.y;
         double angle = Math.atan((point.x - location.x) / dy);
         float sin = (float) ((dy < 0) ? -Math.sin(angle) : Math.sin(angle));
         float cos = (float) ((dy < 0) ? -Math.cos(angle) : Math.cos(angle));
         float distanceToBorder = (float) distance(location, point);
-        return () -> {
-            float distanceToLocation = getWidth() / 2f + distanceToBorder;
-            return new Point(location.x + Math.round(sin * distanceToLocation), location.y + Math.round(cos * distanceToLocation));
-        };
+        return new AnchoredPositioner(
+            () -> {
+                float radius = getWidth() / 2f;
+                return new Point(location.x + Math.round(sin * (radius + distanceToBorder)), location.y + Math.round(cos * (radius + distanceToBorder)));
+            },
+            () -> {
+                float radius = getWidth() / 2f;
+                return new Point(location.x + Math.round(sin * radius), location.y + Math.round(cos * radius));
+            });
     }
 
 

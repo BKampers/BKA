@@ -12,7 +12,7 @@ import java.util.*;
 import java.util.function.*;
 
 
-public final class DistanceToLinePositioner implements Supplier<Point> {
+public final class DistanceToLinePositioner implements DistancePositioner {
 
     private DistanceToLinePositioner(int index, double xDistance, double yDistance, double ratio, IntFunction<Point> pointAt) {
         this.xDistance = xDistance;
@@ -55,13 +55,26 @@ public final class DistanceToLinePositioner implements Supplier<Point> {
     }
 
     @Override
-    public Point get() {
+    public Point computePosition() {
+        Point2D anchor = anchor();
         Point linePoint1 = pointAt.apply(index);
         Point linePoint2 = pointAt.apply(index + 1);
-        double xAnchor = linePoint1.x + (linePoint2.x - linePoint1.x) * ratio;
-        double yAnchor = linePoint1.y + (linePoint2.y - linePoint1.y) * ratio;
         double cos = (linePoint1.y - linePoint2.y) / linePoint1.distance(linePoint2);
-        return CanvasUtil.getPoint(cos * xDistance + xAnchor, Math.sin(Math.acos(cos)) * yDistance + yAnchor);
+        return CanvasUtil.getPoint(cos * xDistance + anchor.getX(), Math.sin(Math.acos(cos)) * yDistance + anchor.getY());
+    }
+
+    @Override
+    public Point getAnchor() {
+        Point2D anchor = anchor();
+        return CanvasUtil.getPoint(anchor.getX(), anchor.getY());
+    }
+
+    private Point2D anchor() {
+        Point linePoint1 = pointAt.apply(index);
+        Point linePoint2 = pointAt.apply(index + 1);
+        return new Point2D.Double(
+            linePoint1.x + (linePoint2.x - linePoint1.x) * ratio,
+            linePoint1.y + (linePoint2.y - linePoint1.y) * ratio);
     }
 
     public void setIndex(int index) {

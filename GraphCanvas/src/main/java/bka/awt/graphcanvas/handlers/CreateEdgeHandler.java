@@ -12,7 +12,6 @@ import bka.awt.graphcanvas.history.*;
 import java.awt.*;
 import java.awt.event.*;
 import java.util.*;
-import java.util.function.*;
 
 
 public final class CreateEdgeHandler extends CanvasEventHandler {
@@ -128,7 +127,7 @@ public final class CreateEdgeHandler extends CanvasEventHandler {
         }
 
         @Override
-        public Supplier<Point> borderDistancePositioner(Point location, Point point) {
+        public DistancePositioner borderDistancePositioner(Point location, Point point) {
             throw new IllegalStateException();
         }
     };

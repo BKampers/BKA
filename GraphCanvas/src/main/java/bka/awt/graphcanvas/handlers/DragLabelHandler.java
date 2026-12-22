@@ -12,7 +12,6 @@ import bka.awt.graphcanvas.history.*;
 import java.awt.*;
 import java.awt.event.*;
 import java.util.*;
-import java.util.function.*;
 
 
 public final class DragLabelHandler extends CanvasEventHandler {
@@ -28,19 +27,19 @@ public final class DragLabelHandler extends CanvasEventHandler {
     @Override
     public CanvasUpdate mouseDragged(MouseEvent event) {
         Point cursor = event.getPoint();
-        label.setPositioner(label.getElement().distancePositioner(cursor));
         GraphComponent nearest = getCanvas().findNearestElement(cursor).orElseThrow();
         if (!nearest.equals(nearestElement)) {
             nearestElement = nearest;
         }
         nearestIndex = (nearestElement instanceof EdgeComponent edge) ? edge.nearestLineIndex(cursor) : -1;
+        label.setPositioner(nearestElement.distancePositioner(cursor));
         return CanvasUpdate.REPAINT;
     }
 
     @Override
     public CanvasUpdate mouseReleased(MouseEvent event) {
         getCanvas().resetEventHandler();
-        if (!Objects.equals(originalPositioner.get(), label.getPositioner().get())) {
+        if (!Objects.equals(originalPositioner.computePosition(), label.getPositioner().computePosition())) {
             if (label.getElement().equals(nearestElement)) {
                 getCanvas().addHistory(new PositionerMutation());
             }
@@ -56,7 +55,7 @@ public final class DragLabelHandler extends CanvasEventHandler {
         return label;
     }
 
-    private Supplier<Point> getOriginalPositioner() {
+    private DistancePositioner getOriginalPositioner() {
         return originalPositioner;
     }
 
@@ -70,10 +69,24 @@ public final class DragLabelHandler extends CanvasEventHandler {
                 nearestElement.paintHighlight(graphics, GraphCanvas.getLabelHighlightColor(), GraphCanvas.getHighlightStroke());
             }
         }
+        paintAnchorLine(graphics);
+    }
+
+    private void paintAnchorLine(Graphics2D graphics) {
+        DistancePositioner positioner = label.getPositioner();
+        Point labelPoint = positioner.computePosition();
+        Point anchor = positioner.getAnchor();
+        Paint paint = graphics.getPaint();
+        Stroke stroke = graphics.getStroke();
+        graphics.setPaint(ANCHOR_LINE_COLOR);
+        graphics.setStroke(ANCHOR_LINE_STROKE);
+        graphics.drawLine(labelPoint.x, labelPoint.y, anchor.x, anchor.y);
+        graphics.setPaint(paint);
+        graphics.setStroke(stroke);
     }
 
 
-    private class PositionerMutation extends PropertyMutation<Supplier<Point>> {
+    private class PositionerMutation extends PropertyMutation<DistancePositioner> {
 
         public PositionerMutation() {
             super(Mutation.Type.RELOCATION, getLabel()::getPositioner, getLabel()::setPositioner, getOriginalPositioner());
@@ -97,8 +110,8 @@ public final class DragLabelHandler extends CanvasEventHandler {
         @Override
         public void revert() {
             GraphComponent oldElement = reallocatedLabel.getElement();
-            Supplier<Point> oldPositioner = reallocatedLabel.getPositioner();
-            reallocatedLabel.moveTo(historyElement, historyElement.distancePositioner(historyPositioner.get()));
+            DistancePositioner oldPositioner = reallocatedLabel.getPositioner();
+            reallocatedLabel.moveTo(historyElement, historyElement.distancePositioner(historyPositioner.computePosition()));
             historyElement = oldElement;
             historyPositioner = oldPositioner;
         }
@@ -115,12 +128,15 @@ public final class DragLabelHandler extends CanvasEventHandler {
 
         private final Label reallocatedLabel;
         private GraphComponent historyElement;
-        private Supplier<Point> historyPositioner;
+        private DistancePositioner historyPositioner;
     }
 
 
+    private static final Color ANCHOR_LINE_COLOR = Color.LIGHT_GRAY;
+    private static final Stroke ANCHOR_LINE_STROKE = new BasicStroke(1f);
+
     private final Label label;
-    private final Supplier<Point> originalPositioner;
+    private final DistancePositioner originalPositioner;
     private final GraphComponent originalElement;
 
     private GraphComponent nearestElement;

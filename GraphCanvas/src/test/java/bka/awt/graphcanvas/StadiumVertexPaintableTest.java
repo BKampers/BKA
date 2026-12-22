@@ -7,7 +7,6 @@ package bka.awt.graphcanvas;
 import bka.awt.graphcanvas.paintables.*;
 import java.awt.*;
 import java.awt.image.*;
-import java.util.function.*;
 import org.junit.*;
 import static org.junit.Assert.*;
 
@@ -103,36 +102,36 @@ public final class StadiumVertexPaintableTest {
     public void testDistancePositionerFollowsResizeAndMove() {
         StadiumVertexPaintable shape = new StadiumVertexPaintable(new Dimension(80, 40));
         Point location = new Point(10, 10);
-        Supplier<Point> positioner = shape.distancePositioner(location, new Point(10, -20));
-        assertEquals(new Point(10, -20), positioner.get());
+        DistancePositioner positioner = shape.distancePositioner(location, new Point(10, -20));
+        assertEquals(new Point(10, -20), positioner.computePosition());
         location.translate(5, -3);
-        assertEquals(new Point(15, -23), positioner.get());
+        assertEquals(new Point(15, -23), positioner.computePosition());
         shape.setSize(120, 40);
-        assertEquals(new Point(15, -23), positioner.get());
+        assertEquals(new Point(15, -23), positioner.computePosition());
         shape.setSize(120, 60);
-        assertEquals(new Point(15, -33), positioner.get());
+        assertEquals(new Point(15, -33), positioner.computePosition());
     }
 
     @Test
     public void testLabelNearCenterKeepsItsDistanceToTheCenter() {
         StadiumVertexPaintable shape = new StadiumVertexPaintable(new Dimension(100, 40));
         Point location = new Point(0, 0);
-        Supplier<Point> positioner = shape.distancePositioner(location, new Point(8, -4));
-        assertEquals(new Point(8, -4), positioner.get());
+        DistancePositioner positioner = shape.distancePositioner(location, new Point(8, -4));
+        assertEquals(new Point(8, -4), positioner.computePosition());
         shape.setSize(160, 80);
-        assertEquals(new Point(8, -4), positioner.get());
+        assertEquals(new Point(8, -4), positioner.computePosition());
         location.translate(3, 5);
-        assertEquals(new Point(11, 1), positioner.get());
+        assertEquals(new Point(11, 1), positioner.computePosition());
     }
 
     @Test
     public void testCapPositionerKeepsItsOffset() {
         StadiumVertexPaintable shape = new StadiumVertexPaintable(new Dimension(80, 40));
         Point location = new Point(0, 0);
-        Supplier<Point> positioner = shape.distancePositioner(location, new Point(50, 5));
-        assertEquals(new Point(50, 5), positioner.get());
+        DistancePositioner positioner = shape.distancePositioner(location, new Point(50, 5));
+        assertEquals(new Point(50, 5), positioner.computePosition());
         shape.setSize(100, 40);
-        assertEquals(new Point(60, 5), positioner.get());
+        assertEquals(new Point(60, 5), positioner.computePosition());
     }
 
     @Test

@@ -10,7 +10,6 @@ import bka.awt.graphcanvas.paintables.VertexPaintable;
 import java.awt.*;
 import java.util.*;
 import java.util.List;
-import java.util.function.*;
 
 
 public final class VertexComponent extends GraphComponent {
@@ -57,7 +56,7 @@ public final class VertexComponent extends GraphComponent {
     }
 
     @Override
-    public Supplier<Point> distancePositioner(Point point) {
+    public DistancePositioner distancePositioner(Point point) {
         return vertexPaintable.distancePositioner(location, point);
     }
 

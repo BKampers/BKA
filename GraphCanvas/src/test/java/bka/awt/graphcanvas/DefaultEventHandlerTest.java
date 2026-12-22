@@ -4,9 +4,11 @@
 
 package bka.awt.graphcanvas;
 
+import bka.awt.graphcanvas.handlers.DragLabelHandler;
 import bka.awt.graphcanvas.paintables.*;
 import java.awt.*;
 import java.awt.event.*;
+import java.awt.image.*;
 import java.util.*;
 import java.util.function.*;
 import javax.swing.*;
@@ -36,6 +38,45 @@ public class DefaultEventHandlerTest {
         canvas.handleMouseDragged(dragged(80, 0));
         assertEquals(new Point(0, 0), vertex.getLocation());
         assertEquals(160, vertex.getDimension().width);
+    }
+
+    @Test
+    public void testDraggingALabelDrawsALineToTheAnchor() {
+        DistancePositioner positioner = (DistancePositioner) vertex.distancePositioner(new Point(0, -80));
+        assertEquals(new Point(0, -80), positioner.computePosition());
+        assertEquals(new Point(0, -50), positioner.getAnchor());
+        BufferedImage image = new BufferedImage(200, 200, BufferedImage.TYPE_INT_RGB);
+        Graphics2D graphics = image.createGraphics();
+        graphics.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_OFF);
+        graphics.setPaint(Color.WHITE);
+        graphics.fillRect(0, 0, image.getWidth(), image.getHeight());
+        graphics.translate(100, 100);
+        new DragLabelHandler(canvas, new Label(vertex, positioner, "A")).paint(graphics);
+        graphics.dispose();
+        assertEquals(Color.LIGHT_GRAY.getRGB(), image.getRGB(100, 35));
+    }
+
+    @Test
+    public void testAnchorLineFollowsTheElementTheLabelMovesTo() {
+        VertexComponent target = new VertexComponent(new SquareVertexPaintable(new Dimension(100, 100)), new Point(300, 0));
+        canvas.addVertex(target);
+        Label label = new Label(vertex, vertex.distancePositioner(new Point(0, -80)), "A");
+        DragLabelHandler handler = new DragLabelHandler(canvas, label);
+        handler.mouseDragged(dragged(300, -80));
+        DistancePositioner positioner = (DistancePositioner) label.getPositioner();
+        assertEquals(vertex, label.getElement());
+        assertEquals(new Point(300, -80), positioner.computePosition());
+        assertEquals(new Point(300, -50), positioner.getAnchor());
+        BufferedImage image = new BufferedImage(400, 160, BufferedImage.TYPE_INT_RGB);
+        Graphics2D graphics = image.createGraphics();
+        graphics.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_OFF);
+        graphics.setPaint(Color.WHITE);
+        graphics.fillRect(0, 0, image.getWidth(), image.getHeight());
+        graphics.translate(0, 100);
+        handler.paint(graphics);
+        graphics.dispose();
+        assertEquals(Color.LIGHT_GRAY.getRGB(), image.getRGB(300, 35));
+        assertEquals(Color.WHITE.getRGB(), image.getRGB(0, 35));
     }
 
     @Test

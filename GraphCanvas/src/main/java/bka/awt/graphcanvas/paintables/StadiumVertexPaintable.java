@@ -6,11 +6,9 @@
 */
 package bka.awt.graphcanvas.paintables;
 
-import bka.awt.graphcanvas.CanvasUtil;
-import bka.awt.graphcanvas.ResizeDirection;
+import bka.awt.graphcanvas.*;
 import java.awt.*;
 import java.awt.geom.*;
-import java.util.function.*;
 
 
 public final class StadiumVertexPaintable extends VertexPaintable {
@@ -120,7 +118,7 @@ public final class StadiumVertexPaintable extends VertexPaintable {
     }
 
     @Override
-    public Supplier<Point> borderDistancePositioner(Point location, Point point) {
+    public DistancePositioner borderDistancePositioner(Point location, Point point) {
         double x = point.x - location.x;
         double y = point.y - location.y;
         double straightHalf = straightHalf();
@@ -142,21 +140,31 @@ public final class StadiumVertexPaintable extends VertexPaintable {
         return capPositioner(location, 0 <= x, directionX, directionY, spineDistance - capRadius());
     }
 
-    private Supplier<Point> horizontalPositioner(Point location, boolean top, double ratio, double yOffset) {
-        return () -> {
-            double straightHalf = straightHalf();
-            double edgeX = -straightHalf + ratio * 2 * straightHalf;
-            double edgeY = (top ? -capRadius() : capRadius()) + yOffset;
-            return CanvasUtil.getPoint(location.x + edgeX, location.y + edgeY);
-        };
+    private DistancePositioner horizontalPositioner(Point location, boolean top, double ratio, double yOffset) {
+        return new AnchoredPositioner(
+            () -> {
+                double straightHalf = straightHalf();
+                double edgeX = -straightHalf + ratio * 2 * straightHalf;
+                double edgeY = (top ? -capRadius() : capRadius()) + yOffset;
+                return CanvasUtil.getPoint(location.x + edgeX, location.y + edgeY);
+            },
+            () -> {
+                double straightHalf = straightHalf();
+                double edgeX = -straightHalf + ratio * 2 * straightHalf;
+                double edgeY = top ? -capRadius() : capRadius();
+                return CanvasUtil.getPoint(location.x + edgeX, location.y + edgeY);
+            });
     }
 
-    private Supplier<Point> capPositioner(Point location, boolean right, double directionX, double directionY, double offset) {
-        return () -> {
-            double centerX = right ? straightHalf() : -straightHalf();
-            double radial = capRadius() + offset;
-            return CanvasUtil.getPoint(location.x + centerX + directionX * radial, location.y + directionY * radial);
-        };
+    private DistancePositioner capPositioner(Point location, boolean right, double directionX, double directionY, double offset) {
+        return new AnchoredPositioner(
+            () -> capPoint(location, right, directionX, directionY, capRadius() + offset),
+            () -> capPoint(location, right, directionX, directionY, capRadius()));
+    }
+
+    private Point capPoint(Point location, boolean right, double directionX, double directionY, double radial) {
+        double centerX = right ? straightHalf() : -straightHalf();
+        return CanvasUtil.getPoint(location.x + centerX + directionX * radial, location.y + directionY * radial);
     }
 
     private Point2D boundaryPoint(double dx, double dy) {

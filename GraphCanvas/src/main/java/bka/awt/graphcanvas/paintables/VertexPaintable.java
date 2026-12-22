@@ -6,9 +6,10 @@
 */
 package bka.awt.graphcanvas.paintables;
 
+import bka.awt.graphcanvas.AnchoredPositioner;
+import bka.awt.graphcanvas.DistancePositioner;
 import bka.awt.graphcanvas.ResizeDirection;
 import java.awt.*;
-import java.util.function.*;
 
 
 public abstract class VertexPaintable extends AttributedPaintable {
@@ -24,15 +25,17 @@ public abstract class VertexPaintable extends AttributedPaintable {
 
     public abstract void resize(Point location, Point traget, ResizeDirection direction);
 
-    protected abstract Supplier<Point> borderDistancePositioner(Point location, Point point);
+    protected abstract DistancePositioner borderDistancePositioner(Point location, Point point);
 
     public abstract Point getConnectorPoint(Point location, Point point);
 
-    public final Supplier<Point> distancePositioner(Point location, Point point) {
+    public final DistancePositioner distancePositioner(Point location, Point point) {
         if (location.distance(point) < Math.abs(distance(location, point))) {
             int offsetX = point.x - location.x;
             int offsetY = point.y - location.y;
-            return () -> new Point(location.x + offsetX, location.y + offsetY);
+            return new AnchoredPositioner(
+                () -> new Point(location.x + offsetX, location.y + offsetY),
+                () -> new Point(location));
         }
         return borderDistancePositioner(location, point);
     }

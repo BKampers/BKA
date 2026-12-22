@@ -9,7 +9,6 @@ package bka.awt.graphcanvas;
 import bka.awt.*;
 import java.awt.*;
 import java.util.*;
-import java.util.function.*;
 
 public abstract sealed class GraphComponent implements Renderer permits EdgeComponent, VertexComponent {
 
@@ -21,7 +20,7 @@ public abstract sealed class GraphComponent implements Renderer permits EdgeComp
 
     public abstract long squareDistance(Point point);
 
-    public abstract Supplier<Point> distancePositioner(Point point);
+    public abstract DistancePositioner distancePositioner(Point point);
 
     public Collection<Paintable> getCustomizablePaintables() {
         return Collections.emptyList();

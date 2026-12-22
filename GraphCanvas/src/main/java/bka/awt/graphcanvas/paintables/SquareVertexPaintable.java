@@ -7,13 +7,13 @@
 package bka.awt.graphcanvas.paintables;
 
 import bka.awt.graphcanvas.CanvasUtil;
+import bka.awt.graphcanvas.DistancePositioner;
 import bka.awt.graphcanvas.DistanceToLinePositioner;
 import bka.awt.graphcanvas.Line;
 import bka.awt.graphcanvas.ResizeDirection;
 import java.awt.*;
 import java.awt.geom.*;
 import java.util.List;
-import java.util.function.*;
 import java.util.stream.*;
 
 
@@ -130,7 +130,7 @@ public final class SquareVertexPaintable extends VertexPaintable {
     }
 
     @Override
-    public Supplier<Point> borderDistancePositioner(Point location, Point point) {
+    public DistancePositioner borderDistancePositioner(Point location, Point point) {
         return DistanceToLinePositioner.create(point, nearestLineIndex(location, point), index -> getPoint(getContour(location), index));
     }
 
